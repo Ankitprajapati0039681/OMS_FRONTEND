@@ -10,10 +10,10 @@ Production build: `npm run build`. Serve dist with SPA fallback to index.html. C
 
 ## Modular architecture
 Frontend: src/modules contains feature pages; src/components holds reusable UI and layout, src/hooks holds API/data hooks, src/context holds authentication, and src/App.jsx defines routes.
-Existing API paths, schemas and UI are preserved.
+Existing payment, report and ticket flows are preserved. The standalone Production page is removed; Start order and Mark ready actions are available in Order list.
 
 ## Products
-Open Products in the sidebar, click Add product, enter a SKU, name, category, price and optionally upload an image. The Book order page groups catalog products by category and uses the selected product price. VITE_API_URL should end in /api; images are served from the same backend origin. One product per order is retained from the original demo.
+Open Products in the sidebar, click Add product, enter a SKU, name, category, price and optionally upload an image. Products supports editing, deleting, search, category filters, table/card views and pagination (12 per page). Book order uses a six-item paginated picker and a separate order details form with a persistent selection. Deleting a product does not delete historical orders. VITE_API_URL should end in /api; images are served from the same backend origin. One product per order is retained from the original demo.
 
 ## Enhanced order workflow
 Select a product and payment method when booking. Open Order list and select Pay online to launch Razorpay Checkout, or Record payment for an offline receipt. Refresh payment after a delayed capture. Details displays the order's saved product description and payment reference. Dashboard includes charts and collected/outstanding values. Payment credentials belong only in the backend `.env`.
